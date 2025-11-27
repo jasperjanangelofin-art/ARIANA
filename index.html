@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Emergency Information System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#incidents" class="logo-link">
+                <div class="logo-section">
+                    <div class="logo-icon">🚨</div>
+                    <div class="logo-text">
+                        <h1>Campus Emergency</h1>
+                        <p>Information System</p>
+                    </div>
+                </div>
+            </a>
+            <div class="header-status">
+                <span class="status-indicator active"></span>
+                <span class="status-text">System Active</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Emergency Banner -->
+    <div class="emergency-banner" id="emergencyBanner" style="display: none;">
+        <div class="banner-content">
+            <span class="banner-icon">⚠️</span>
+            <span class="banner-text" id="bannerText"></span>
+            <button class="banner-close" id="closeBanner">&times;</button>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="#incidents" class="nav-item active">Incident Reports</a>
+            <a href="#alerts" class="nav-item">Location Alerts</a>
+            <a href="#broadcasts" class="nav-item">Broadcasts</a>
+            <a href="#hotline" class="nav-item">Hotline Directory</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Incident Reports Section -->
+        <section id="incidents" class="content-section active">
+            <div class="section-header">
+                <h2>Incident Reports</h2>
+                <button class="btn btn-primary" id="reportIncidentBtn">Report Incident</button>
+            </div>
+
+            <div class="incident-filters">
+                <select id="incidentFilter" class="filter-select">
+                    <option value="all">All Incidents</option>
+                    <option value="active">Active</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="medical">Medical</option>
+                    <option value="fire">Fire</option>
+                    <option value="security">Security</option>
+                    <option value="weather">Weather</option>
+                    <option value="other">Other</option>
+                </select>
+                <input type="text" id="incidentSearch" class="search-input" placeholder="Search incidents...">
+            </div>
+
+            <div class="incidents-grid" id="incidentsGrid">
+                <!-- Incidents will be populated here -->
+            </div>
+        </section>
+
+        <!-- Location Alerts Section -->
+        <section id="alerts" class="content-section">
+            <div class="section-header">
+                <h2>Location-Based Alerts</h2>
+                <button class="btn btn-secondary" id="viewMapBtn">View Campus Map</button>
+            </div>
+
+            <div class="campus-map-container">
+                <div class="campus-map" id="campusMap">
+                    <div class="map-legend">
+                        <h3>Campus Locations</h3>
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <span class="legend-color safe"></span>
+                                <span>Safe</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color warning"></span>
+                                <span>Caution</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color danger"></span>
+                                <span>Alert</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="map-areas">
+                        <div class="map-area" data-location="library" data-status="safe">
+                            <span class="area-label">Library</span>
+                        </div>
+                        <div class="map-area" data-location="dormitory" data-status="safe">
+                            <span class="area-label">Dormitory</span>
+                        </div>
+                        <div class="map-area" data-location="cafeteria" data-status="safe">
+                            <span class="area-label">Cafeteria</span>
+                        </div>
+                        <div class="map-area" data-location="gymnasium" data-status="safe">
+                            <span class="area-label">Gymnasium</span>
+                        </div>
+                        <div class="map-area" data-location="parking" data-status="safe">
+                            <span class="area-label">Parking Lot</span>
+                        </div>
+                        <div class="map-area" data-location="admin" data-status="safe">
+                            <span class="area-label">Admin Building</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alerts-list" id="alertsList">
+                <!-- Location alerts will be populated here -->
+            </div>
+        </section>
+
+        <!-- Broadcasts Section -->
+        <section id="broadcasts" class="content-section">
+            <div class="section-header">
+                <h2>Admin Broadcast Updates</h2>
+                <button class="btn btn-primary" id="adminBroadcastBtn" style="display: none;">Admin: New Broadcast</button>
+            </div>
+
+            <div class="broadcasts-container" id="broadcastsContainer">
+                <!-- Broadcasts will be populated here -->
+            </div>
+        </section>
+
+        <!-- Hotline Directory Section -->
+        <section id="hotline" class="content-section">
+            <div class="section-header">
+                <h2>Emergency Hotline Directory</h2>
+            </div>
+
+            <div class="hotline-grid" id="hotlineGrid">
+                <!-- Hotlines will be populated here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Incident Report Modal -->
+    <div class="modal" id="incidentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Report New Incident</h3>
+                <button class="modal-close" id="closeIncidentModal">&times;</button>
+            </div>
+            <form id="incidentForm" class="modal-form">
+                <div class="form-group">
+                    <label for="incidentType">Incident Type *</label>
+                    <select id="incidentType" class="form-input" required>
+                        <option value="">Select type...</option>
+                        <option value="medical">Medical Emergency</option>
+                        <option value="fire">Fire</option>
+                        <option value="security">Security Threat</option>
+                        <option value="weather">Weather Alert</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="incidentLocation">Location *</label>
+                    <select id="incidentLocation" class="form-input" required>
+                        <option value="">Select location...</option>
+                        <option value="library">Library</option>
+                        <option value="dormitory">Dormitory</option>
+                        <option value="cafeteria">Cafeteria</option>
+                        <option value="gymnasium">Gymnasium</option>
+                        <option value="parking">Parking Lot</option>
+                        <option value="admin">Admin Building</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="incidentDescription">Description *</label>
+                    <textarea id="incidentDescription" class="form-input" rows="4" placeholder="Provide details about the incident..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="reporterName">Your Name *</label>
+                    <input type="text" id="reporterName" class="form-input" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="reporterContact">Contact Number</label>
+                    <input type="tel" id="reporterContact" class="form-input" placeholder="Optional contact number">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelIncidentBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Broadcast Modal -->
+    <div class="modal" id="broadcastModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Broadcast</h3>
+                <button class="modal-close" id="closeBroadcastModal">&times;</button>
+            </div>
+            <form id="broadcastForm" class="modal-form">
+                <div class="form-group">
+                    <label for="broadcastPriority">Priority Level *</label>
+                    <select id="broadcastPriority" class="form-input" required>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="broadcastTitle">Title *</label>
+                    <input type="text" id="broadcastTitle" class="form-input" placeholder="Enter broadcast title" required>
+                </div>
+                <div class="form-group">
+                    <label for="broadcastMessage">Message *</label>
+                    <textarea id="broadcastMessage" class="form-input" rows="5" placeholder="Enter broadcast message..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="broadcastLocation">Affected Locations</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="library"> Library</label>
+                        <label><input type="checkbox" value="dormitory"> Dormitory</label>
+                        <label><input type="checkbox" value="cafeteria"> Cafeteria</label>
+                        <label><input type="checkbox" value="gymnasium"> Gymnasium</label>
+                        <label><input type="checkbox" value="parking"> Parking Lot</label>
+                        <label><input type="checkbox" value="admin"> Admin Building</label>
+                        <label><input type="checkbox" value="all"> All Locations</label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBroadcastBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Send Broadcast</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2024 Campus Emergency Information System. For emergencies, call 911 or campus security.</p>
+            <p class="footer-note">This system is monitored 24/7 for your safety.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
